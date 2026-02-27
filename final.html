@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, My Love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="final.css" />
+</head>
+<body>
+
+  <canvas id="sparkles"></canvas>
+
+  <div class="scene">
+
+    <!-- Envelope -->
+    <div id="envelope" class="envelope" onclick="openCard()">
+      <div class="env-body">
+        <div class="env-flap"></div>
+        <div class="env-left"></div>
+        <div class="env-right"></div>
+        <div class="env-bottom"></div>
+        <div class="env-seal">
+          <svg viewBox="0 0 40 40" width="36" height="36">
+            <path d="M20 8 L23 16 L32 16 L25 21 L28 30 L20 25 L12 30 L15 21 L8 16 L17 16 Z" fill="rgba(201,168,76,0.9)" />
+          </svg>
+        </div>
+      </div>
+      <p class="env-hint">tap to open</p>
+    </div>
+
+    <!-- Birthday Card (hidden initially) -->
+    <div id="card" class="bday-card" style="display:none;">
+
+      <!-- Card front (click to flip) -->
+      <div class="card-scene">
+        <div class="card-3d" id="card3d">
+
+          <!-- FRONT -->
+          <div class="card-face card-front">
+            <div class="sparkle-overlay" id="sparkleOverlay"></div>
+            <div class="card-front-content">
+              <p class="card-eyebrow">Today, the universe celebrates</p>
+
+              <h1 class="card-main-title">Happy<br/><em>Birthday</em></h1>
+
+              <p class="card-name">My Love ♡</p>
+
+              <div class="card-divider">
+                <span class="divider-line"></span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--gold)" opacity="0.6"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg>
+                <span class="divider-line"></span>
+              </div>
+
+              <p class="card-verse">
+                On the day you were born,<br/>
+                the world quietly became a better place.<br/>
+                <em>Thank you for existing.</em>
+              </p>
+
+              <p class="card-flip-hint">tap to read your letter →</p>
+            </div>
+          </div>
+
+          <!-- BACK (letter) -->
+          <div class="card-face card-back">
+            <div class="letter-wrap">
+              <p class="letter-date">28 December 2025</p>
+              <p class="letter-dear">My buggu,</p>
+              <p class="letter-body">
+                Some year ago I would not have believed that someone like you existed —
+                someone who carries warmth in their laughter and depth in their silence.
+                And yet here you are, and here we are, and somehow all of it feels like
+                the most natural thing in the world.
+              </p>
+              <p class="letter-body">
+                You make the ordinary feel like magic.
+                You make the hard days feel survivable.
+                You make every room feel like home.
+              </p>
+              <p class="letter-body">
+                Today is yours — all of it.
+                Every beautiful, golden, irreplaceable second of it.
+                And I hope, more than anything, that today you feel
+                as loved as you truly are.
+              </p>
+              <p class="letter-sign">Forever yours,<br/><em>somiie ♡</em></p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="final.js"></script>
+</body>
+</html>

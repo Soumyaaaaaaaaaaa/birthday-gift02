@@ -1,0 +1,348 @@
+/* ===== RESET & BASE ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --green-deep:    #0b1f18;
+  --green-mid:     #122a1f;
+  --green-accent:  #1e4d35;
+  --gold:          #c9a84c;
+  --gold-light:    #e8cc80;
+  --gold-dim:      #7a5f28;
+  --cream:         #f5f0e8;
+  --cream-dim:     #b5aa96;
+  --glass-bg:      rgba(255, 255, 255, 0.04);
+  --glass-border:  rgba(201, 168, 76, 0.18);
+  --blur:          blur(24px);
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: var(--green-deep);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  overflow: hidden;
+}
+
+/* ===== CANVAS ===== */
+#particles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+#confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ===== VIEWS ===== */
+.view {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1;
+}
+
+.view.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ===== BACKGROUND GRADIENT ===== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 30%, rgba(30, 77, 53, 0.45) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 70%, rgba(201, 168, 76, 0.08) 0%, transparent 50%),
+    linear-gradient(160deg, #0b1f18 0%, #091a13 50%, #0d2418 100%);
+  z-index: 0;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border-radius: 28px;
+  padding: 56px 64px;
+  text-align: center;
+  max-width: 640px;
+  width: 90%;
+  position: relative;
+  box-shadow:
+    0 0 0 1px rgba(201,168,76,0.06),
+    0 32px 80px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.06);
+  animation: cardReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: 50%; transform: translateX(-50%);
+  width: 60%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.6;
+}
+
+@keyframes cardReveal {
+  from { opacity: 0; transform: translateY(32px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ===== TYPOGRAPHY ===== */
+.eyebrow {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+  opacity: 0.8;
+}
+
+.heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--cream);
+  letter-spacing: -0.01em;
+  margin-bottom: 12px;
+}
+
+.subtext {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--cream-dim);
+  margin-bottom: 48px;
+}
+
+/* ===== COUNTDOWN GRID ===== */
+.countdown-grid {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+}
+
+.unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 80px;
+}
+
+.value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.8rem, 6vw, 4.8rem);
+  font-weight: 600;
+  color: var(--cream);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  display: block;
+  transition: transform 0.2s ease;
+  text-shadow: 0 0 40px rgba(201,168,76,0.15);
+}
+
+.value.tick {
+  animation: tickAnim 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes tickAnim {
+  0%   { transform: translateY(-8px) scale(0.92); opacity: 0.5; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.label {
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+}
+
+.sep {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: var(--gold-dim);
+  line-height: 1;
+  margin-top: 6px;
+  opacity: 0.5;
+}
+
+/* ===== RING COUNTDOWN ===== */
+.ring-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.6s ease both;
+}
+
+.ring-svg {
+  width: clamp(220px, 40vw, 320px);
+  height: clamp(220px, 40vw, 320px);
+  transform: rotate(-90deg);
+}
+
+.ring-track {
+  fill: none;
+  stroke: rgba(255,255,255,0.06);
+  stroke-width: 4;
+}
+
+.ring-progress {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 553;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.95s cubic-bezier(0.4, 0, 0.2, 1);
+  filter: drop-shadow(0 0 8px rgba(201,168,76,0.6));
+}
+
+.ring-number {
+  position: absolute;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(4rem, 12vw, 8rem);
+  font-weight: 300;
+  color: var(--cream);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  animation: ringNumReveal 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes ringNumReveal {
+  from { transform: scale(0.6); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* ===== BIRTHDAY VIEW ===== */
+#birthdayView {
+  background: transparent;
+  z-index: 2;
+}
+
+.birthday-content {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  animation: birthdayReveal 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes birthdayReveal {
+  from { opacity: 0; transform: scale(0.7); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.birthday-eyebrow {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+  opacity: 0.9;
+}
+
+.birthday-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.4rem, 7vw, 5.5rem);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--cream);
+  margin-bottom: 20px;
+  text-shadow: 0 0 80px rgba(201,168,76,0.3);
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+.birthday-heading em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+@keyframes glowPulse {
+  0%, 100% { text-shadow: 0 0 60px rgba(201,168,76,0.2); }
+  50%       { text-shadow: 0 0 100px rgba(201,168,76,0.45); }
+}
+
+.birthday-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--cream-dim);
+  margin-bottom: 48px;
+}
+
+.enter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 16px 36px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+}
+
+.enter-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(201,168,76,0.15), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.enter-btn:hover::before { opacity: 1; }
+.enter-btn:hover {
+  border-color: rgba(201,168,76,0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.4), 0 0 20px rgba(201,168,76,0.1);
+}
+
+.enter-btn:hover svg { transform: translateX(4px); }
+.enter-btn svg { transition: transform 0.3s ease; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 520px) {
+  .card { padding: 36px 24px; }
+  .unit { min-width: 58px; }
+  .sep { margin-top: 4px; }
+}

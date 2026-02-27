@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Something Beautiful is Coming</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ambient background particles -->
+  <canvas id="particles"></canvas>
+
+  <!-- Main countdown view -->
+  <div id="mainView" class="view active">
+    <div class="card">
+      <p class="eyebrow">counting down to</p>
+      <h1 class="heading">Your Day</h1>
+      <p class="subtext">Something beautiful is waiting for you.</p>
+
+      <div id="countdownGrid" class="countdown-grid">
+        <div class="unit">
+          <span id="days" class="value">00</span>
+          <span class="label">Days</span>
+        </div>
+        <div class="sep">:</div>
+        <div class="unit">
+          <span id="hours" class="value">00</span>
+          <span class="label">Hours</span>
+        </div>
+        <div class="sep">:</div>
+        <div class="unit">
+          <span id="minutes" class="value">00</span>
+          <span class="label">Minutes</span>
+        </div>
+        <div class="sep">:</div>
+        <div class="unit">
+          <span id="seconds" class="value">00</span>
+          <span class="label">Seconds</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Circular 10-second countdown -->
+  <div id="finalView" class="view">
+    <div class="ring-wrap">
+      <svg id="ringsvg" viewBox="0 0 200 200" class="ring-svg">
+        <circle cx="100" cy="100" r="88" class="ring-track" />
+        <circle cx="100" cy="100" r="88" class="ring-progress" id="ringProgress" />
+      </svg>
+      <span id="ringNumber" class="ring-number">10</span>
+    </div>
+  </div>
+
+  <!-- Birthday reveal -->
+  <div id="birthdayView" class="view">
+    <canvas id="confetti"></canvas>
+    <div class="birthday-content">
+      <p class="birthday-eyebrow">Today is your day</p>
+      <h1 class="birthday-heading">🎉 Happy Birthday<br/><em>My Love</em> 🎉</h1>
+      <p class="birthday-sub">Every second with you is a gift.</p>
+      <button class="enter-btn" onclick="goToMilestones()">
+        <span>Our Story</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

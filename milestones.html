@@ -1,0 +1,129 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="milestones.css" />
+</head>
+<body>
+
+  <canvas id="bg"></canvas>
+
+  <main class="page">
+    <!-- Header -->
+    <header class="header">
+      <p class="eyebrow">since we found each other</p>
+      <h1 class="title">Our Journey</h1>
+      <div class="together-wrap">
+        <p class="together-label">We have been together for</p>
+        <p class="together-count" id="togetherCount">—</p>
+        <p class="together-since">since 4 November 2024</p>
+      </div>
+    </header>
+
+    <!-- Milestone cards -->
+    <section class="cards">
+
+      <div class="flip-card" data-index="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <span class="card-date">15 January</span>
+            <span class="card-city">Chandigarh</span>
+            <span class="card-hint">tap to remember</span>
+          </div>
+          <div class="flip-back">
+            <p class="card-memory">
+              That cold January afternoon in Chandigarh — the city felt like it belonged to just us two.
+              We wandered around Sukhna Lake without a plan and found something rare: the kind of silence that feels like conversation.
+              Every step was unhurried, every moment a quiet warmth against the winter air.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" data-index="1">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <span class="card-date">10 June</span>
+            <span class="card-city">New Delhi</span>
+            <span class="card-hint">tap to remember</span>
+          </div>
+          <div class="flip-back">
+            <p class="card-memory">
+              Delhi in June — the heat should have made everything impossible.
+              Instead, it pressed us closer, made every moment feel urgent and alive.
+              I remember your laugh echoing through the city's chaos, and how it made everything else go quiet.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" data-index="2">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <span class="card-date">5 October</span>
+            <span class="card-city">Chandigarh</span>
+            <span class="card-hint">tap to remember</span>
+          </div>
+          <div class="flip-back">
+            <p class="card-memory">
+              Back to where it all began to bloom — Chandigarh in October carries that golden autumn haze.
+              The way you made my birthday special, and I fell for you all over again
+              in the same city that first showed me who you were.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" data-index="3">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <span class="card-date">27 October</span>
+            <span class="card-city">A Day to Remember</span>
+            <span class="card-hint">tap to remember</span>
+          </div>
+          <div class="flip-back">
+            <p class="card-memory">
+              Some days don't need a backdrop — they carry their meaning in the feeling alone.
+              The 27th lives in a soft corner of my memory, tucked away with all the things I never want to forget.
+              You were there, and that made it unforgettable.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" data-index="4">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <span class="card-date">28 December</span>
+            <span class="card-city">New Delhi</span>
+            <span class="card-hint">tap to remember</span>
+          </div>
+          <div class="flip-back">
+            <p class="card-memory">
+              The year ending the way it should — with you in Delhi, the winter finally sharp enough to feel real.
+              We stood at the edge of everything at night, and I held on tight.
+              To you. To this. To every beautiful ordinary second we made extraordinary.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- CTA -->
+    <div class="cta-wrap">
+      <button class="enter-btn" onclick="window.location.href='final.html'">
+        <span>A letter for you</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </main>
+
+  <script src="milestones.js"></script>
+</body>
+</html>
